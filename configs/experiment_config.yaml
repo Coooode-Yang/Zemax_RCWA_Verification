@@ -1,0 +1,74 @@
+project:
+  name: zemax_rcwa_independent_cross_validation
+  efficiency_unit: fraction
+  polarization: TE
+  grating_axis: x
+  groove_axis: y
+  incidence_plane: xz
+
+paths:
+  material_csv: data/materials/Al_Rakic_BB_400_1700nm.csv
+  matlab_engine: matlab/RCWA_Engine_Config.m
+  case_table: configs/validation_cases.csv
+  local_paths: configs/local_paths.yaml
+
+zemax:
+  install_dir_default: "E:/Program Files/Ansys Zemax OpticStudio 2024 R1.00"
+  data_root_default: "C:/Users/GY/Documents/Zemax"
+  primary_dll: srg_user_defined_RCWA.dll
+  secondary_dll: srg_blaze_RCWA.dll
+  reserved_user_file_numbers: [91, 92, 93, 94, 95, 96, 97, 98, 99]
+  use_windows_powershell_51: true
+  split_nsc_rays: true
+  use_polarization: true
+  interpolation: 0
+  stochastic_mode: 0
+  source_power: 1.0
+  source_type: source_ray
+  source_tilt_y: 0.0
+
+physics:
+  incident_index: 1.0
+  aluminum_index_sign: n_minus_i_k
+  target_matlab_harmonic: 1
+  target_optical_order: -1
+  wavelength_start_nm: 400
+  wavelength_stop_nm: 1700
+  wavelength_step_nm: 10
+  local_refinement_step_nm: 1
+  local_refinement_half_width_nm: 10
+
+convergence:
+  fourier_max_orders: [10, 15, 20, 25, 30, 40, 50]
+  layer_counts: [25, 50, 80, 100, 120]
+  aluminum_termination_um: [0.2, 0.5, 1.0, 2.0]
+  production_fourier_order: 25
+  production_layer_count: 100
+  production_termination_um: 1.0
+  zemax_max_order_cap: 50
+  zemax_rule_of_thumb_multiplier: 3.0
+
+acceptance:
+  flat_al_fresnel_abs_error_max: 0.0001
+  final_step_efficiency_change_max: 0.001
+  cross_solver_rmse_max: 0.005
+  cross_solver_abs_error_p95_max: 0.01
+  cross_solver_abs_error_max_away_from_anomaly: 0.02
+  passivity_excess_max: 0.000001
+  minimum_reference_efficiency_for_relative_error: 0.001
+
+execution:
+  resume: true
+  continue_after_point_failure: true
+  save_zrd: true
+  retain_zrd: false
+  save_stdout_stderr: true
+  random_seed: 20260828
+
+outputs:
+  raw_zemax: results/raw/zemax
+  raw_matlab: results/raw/matlab
+  processed: results/processed
+  figures: figures
+  reports: reports
+  logs: logs

@@ -1,0 +1,31 @@
+solver,case_id,zone,sweep_type,setting,reference_setting,max_abs_change,rmse_change,converged,notes
+matlab_rcwa,dual_center,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+matlab_rcwa,dual_weight_high,zone2,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+matlab_rcwa,dual_weight_low,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+matlab_rcwa,single_center,zone1,fourier_order,M10,M25,0.0027584542461763784,0.0027584542461763784,False,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,fourier_order,M15,M25,0.0012895121681008037,0.0012895121681008037,False,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,fourier_order,M20,M25,0.0005785078546803879,0.0005785078546803879,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,fourier_order,M25,M25,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,layer_count,N50,N100,0.0009394965863754878,0.0009394965863754878,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,layer_count,N80,N100,0.00018680189638742295,0.00018680189638742295,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,layer_count,N100,N100,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,termination,T0.2,T2,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,termination,T0.5,T2,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_center,zone1,termination,T2,T2,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+matlab_rcwa,single_high_density,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+matlab_rcwa,single_shallow_blaze,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+zemax_user_rcwa,dual_center,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+zemax_user_rcwa,dual_weight_high,zone2,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+zemax_user_rcwa,dual_weight_low,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+zemax_user_rcwa,single_center,zone1,fourier_order,M10,M25,0.003009427850693025,0.003009427850693025,False,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,fourier_order,M15,M25,0.0013548924418019803,0.0013548924418019803,False,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,fourier_order,M20,M25,0.0005991152285289569,0.0005991152285289569,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,fourier_order,M25,M25,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,layer_count,N50,N100,0.000996181228720916,0.000996181228720916,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,layer_count,N80,N100,0.00019780736340391236,0.00019780736340391236,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,layer_count,N100,N100,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,termination,T0.2,T2,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,termination,T0.5,T2,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_center,zone1,termination,T2,T2,0.0,0.0,True,last setting is the reference; threshold is the pre-registered 1e-3
+zemax_user_rcwa,single_high_density,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified
+zemax_user_rcwa,single_shallow_blaze,zone1,production_check,M25_N100_T1,M25_N100_T1,0.0,0.0,False,single available setting; convergence is unverified

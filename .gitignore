@@ -1,0 +1,38 @@
+# Python/MATLAB caches
+__pycache__/
+*.py[cod]
+*.asv
+.pytest_cache/
+.coverage
+
+# Local environment and credentials
+configs/local_paths.yaml
+.env
+*.lic
+
+# Zemax proprietary or large transient files
+*.dll
+*.exe
+*.msi
+*.ZRD
+*.zrd
+*.ZBF
+*.zbf
+
+# Runtime scratch/cache
+scratch/
+cache/
+results/tmp/
+logs/*.tmp
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Preserve directory placeholders
+!results/**/.gitkeep
+!logs/.gitkeep
+!figures/.gitkeep
+!reports/.gitkeep

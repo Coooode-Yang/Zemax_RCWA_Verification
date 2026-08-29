@@ -1,0 +1,13 @@
+case_id,case_type,line_density_per_mm,w1,theta1_deg,theta2_deg,inc_angle_deg,wavelength_start_nm,wavelength_stop_nm,wavelength_step_nm,enabled,notes
+flat_al_control,flat_al,650,1.0,0,0,0,400,1700,10,true,平面铝Fresnel与终止层控制
+single_center,single_zone,650,1.0,15,15,15,400,1700,10,true,中心参数
+single_low_density,single_zone,100,1.0,15,15,15,400,1700,10,true,低刻线密度并检查Zemax阶数上限
+single_high_density,single_zone,1200,1.0,15,15,15,400,1700,10,true,高刻线密度
+single_shallow_blaze,single_zone,650,1.0,1,1,15,400,1700,10,true,浅闪耀角边界
+single_steep_blaze,single_zone,650,1.0,30,30,15,400,1700,10,true,陡闪耀角边界
+single_normal_incidence,single_zone,650,1.0,15,15,0,400,1700,10,true,法向入射
+single_oblique_incidence,single_zone,650,1.0,15,15,30,400,1700,10,true,最大入射角
+dual_center,dual_zone,650,0.50,10,25,15,400,1700,10,true,双分区中心案例
+dual_weight_low,dual_zone,400,0.30,5,20,10,400,1700,10,true,分区1低权重
+dual_weight_high,dual_zone,900,0.70,20,8,20,400,1700,10,true,分区1高权重
+dual_extreme_angles,dual_zone,1200,0.50,1,30,30,400,1700,10,true,角度差与入射角边界
