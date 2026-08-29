@@ -1,4 +1,4 @@
-# 实验4：Zemax–自研 RCWA 独立交叉验证
+# 实验：Zemax–自研 RCWA 独立交叉验证
 
 本实验目标是使用 Ansys Zemax OpticStudio 的 RCWA 衍射 DLL，与工程内 MATLAB RCWA 对双分区反射式铝闪耀光栅进行独立数值交叉验证。
 
