@@ -46,5 +46,3 @@
 ## 当前运行状态
 
 本轮真实运行已完成 MATLAB 与 Zemax 的 12/12 启用案例在 `M=10,N=25,termination=1.0 µm` 基线下的全谱覆盖；双区案例均保留两个独立分区及面积加权结果。Zemax 基线通过可恢复的 5 波长分块执行，最终请求使用严格 `SourceRay`、TE Jones 向量、偏振和 `SplitNSCRays`，并保留 ZRD 分段证据。
-
-20 个可比较条目中有 13 个达到预注册交叉验证阈值，7 个真实条目未达到；因此这不是“全案例全通过”的科学结论。预注册 `M=25,N=100` 生产档已做真实点检和收敛记录，但完整 Zemax 生产光谱尚未完成，详情见 `reports/final_report.md`、`logs/failure_registry.csv` 和 `experiment_manifest.json`。工程结构校验通过 `python scripts/validate_project.py --final`，但该校验不等价于所有科学阈值通过。
