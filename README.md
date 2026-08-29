@@ -26,8 +26,7 @@
 - Rakić–Brendel–Bormann 铝材料数据快照；
 - 当前论文工作流使用的 MATLAB RCWA 引擎快照；
 - Zemax/ZOS-API 环境检查脚本；
-- 工程结构和结果 schema 检查脚本；
-- GitHub 提交边界和结果目录约定。
+- 工程结构和结果 schema 检查脚本。
 
 ## 科学结论边界
 
