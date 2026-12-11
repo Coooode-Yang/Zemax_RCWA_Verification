@@ -7,14 +7,14 @@ project:
   incidence_plane: xz
 
 paths:
-  material_csv: data/materials/Al_Rakic_BB_400_1700nm.csv
+  material_csv: materials/Al_Rakic_BB_400_1700nm.csv
   matlab_engine: matlab/RCWA_Engine_Config.m
   case_table: configs/validation_cases.csv
   local_paths: configs/local_paths.yaml
 
 zemax:
-  install_dir_default: "E:/Program Files/Ansys Zemax OpticStudio 2024 R1.00"
-  data_root_default: "C:/Users/GY/Documents/Zemax"
+  install_dir_default: "C:/Program Files/Ansys Zemax OpticStudio 2024 R1.00"
+  data_root_default: "~/Documents/Zemax"
   primary_dll: srg_user_defined_RCWA.dll
   secondary_dll: srg_blaze_RCWA.dll
   reserved_user_file_numbers: [91, 92, 93, 94, 95, 96, 97, 98, 99]
@@ -70,5 +70,4 @@ outputs:
   raw_matlab: results/raw/matlab
   processed: results/processed
   figures: figures
-  reports: reports
   logs: logs

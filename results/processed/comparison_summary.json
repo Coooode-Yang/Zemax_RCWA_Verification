@@ -2,7 +2,6 @@
   "comparison_rows": 3106,
   "metric_rows": 20,
   "convergence_rows": 30,
-  "failure_rows": 28,
   "valid_rows": 3106,
   "all_case_metrics_pass": false
 }

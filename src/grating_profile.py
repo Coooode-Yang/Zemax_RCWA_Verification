@@ -98,7 +98,7 @@ def build_profile(
     n: float,
     k: float,
 ) -> Profile:
-    """Build the exact layer convention stated in docs/methodology.md."""
+    """Build the staircase layer discretization of the blazed triangular grating."""
 
     if layer_count < 1:
         raise ValueError("layer_count must be positive")

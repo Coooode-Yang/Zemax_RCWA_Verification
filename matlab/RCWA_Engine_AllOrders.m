@@ -5,7 +5,7 @@ function [DE_all, R_total, passivity_error] = RCWA_Engine_AllOrders(period_um, t
 if nargin < 5, order = 11; end
 if nargin < 6, N_layers = 31; end
 if nargin < 7 || isempty(material_csv)
-    material_csv = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'materials', 'Al_Rakic_BB_400_1700nm.csv');
+    material_csv = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'materials', 'Al_Rakic_BB_400_1700nm.csv');
 end
 if ~exist(material_csv,'file'), error('Al material table not found: %s', material_csv); end
 

@@ -30,10 +30,6 @@ CONVERGENCE_COLUMNS = [
     "solver", "case_id", "zone", "sweep_type", "setting", "reference_setting",
     "max_abs_change", "rmse_change", "converged", "notes",
 ]
-FAILURE_COLUMNS = [
-    "timestamp", "stage", "solver", "case_id", "zone", "wavelength_nm", "error_type",
-    "message", "retry_count", "resolved", "evidence_path",
-]
 
 
 def _load() -> tuple[dict, list[dict]]:
@@ -156,20 +152,6 @@ def build_metrics(config: dict, comparison: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=METRIC_COLUMNS)
 
 
-def _load_failure_registry() -> pd.DataFrame:
-    path = ROOT / "logs" / "failure_registry.csv"
-    if not path.exists():
-        return pd.DataFrame(columns=FAILURE_COLUMNS)
-    try:
-        frame = pd.read_csv(path)
-    except (OSError, pd.errors.ParserError):
-        return pd.DataFrame(columns=FAILURE_COLUMNS)
-    for col in FAILURE_COLUMNS:
-        if col not in frame:
-            frame[col] = ""
-    return frame[FAILURE_COLUMNS]
-
-
 def build_convergence() -> pd.DataFrame:
     path = ROOT / "results" / "processed" / "convergence_points.csv"
     if not path.exists():
@@ -253,15 +235,13 @@ def run() -> dict[str, object]:
     comparison = build_comparison(config, cases, matlab, zemax)
     metrics = build_metrics(config, comparison)
     convergence = build_convergence()
-    failures = _load_failure_registry()
     comparison.to_csv(processed / "solver_comparison.csv", index=False)
     metrics.to_csv(processed / "case_metrics.csv", index=False)
     convergence.to_csv(processed / "convergence_summary.csv", index=False)
-    failures.to_csv(processed / "failure_registry.csv", index=False)
     _plot(comparison, metrics)
     summary = {
         "comparison_rows": int(len(comparison)), "metric_rows": int(len(metrics)),
-        "convergence_rows": int(len(convergence)), "failure_rows": int(len(failures)),
+        "convergence_rows": int(len(convergence)),
         "valid_rows": int(comparison["status"].eq("ok").sum()) if not comparison.empty else 0,
         "all_case_metrics_pass": bool(metrics["acceptance_pass"].all()) if not metrics.empty else False,
     }

@@ -42,6 +42,13 @@ RAW_COLUMNS = [
 
 def _load_config() -> tuple[dict, list[dict]]:
     config = yaml.safe_load((ROOT / "configs" / "experiment_config.yaml").read_text(encoding="utf-8"))
+    local_path = ROOT / "configs" / "local_paths.yaml"
+    if local_path.exists():
+        local_data = yaml.safe_load(local_path.read_text(encoding="utf-8")) or {}
+        if local_data.get("zemax_install_dir"):
+            config["zemax"]["install_dir_default"] = str(local_data["zemax_install_dir"])
+        if local_data.get("zemax_data_root"):
+            config["zemax"]["data_root_default"] = str(local_data["zemax_data_root"])
     with (ROOT / "configs" / "validation_cases.csv").open(encoding="utf-8-sig", newline="") as handle:
         cases = list(csv.DictReader(handle))
     return config, cases
@@ -146,10 +153,10 @@ def _write_request(
         "source_tilt_y": float(config.get("zemax", {}).get("source_tilt_y", 0.0)),
         "retain_zrd": bool(config["execution"].get("retain_zrd", False)),
         "zemax_install_dir": str(config["zemax"]["install_dir_default"]),
-        "zemax_data_root": str(config["zemax"]["data_root_default"]),
+        "zemax_data_root": str(Path(str(config["zemax"]["data_root_default"])).expanduser()),
     }
     # Windows PowerShell 5.1 treats a UTF-8 file without BOM as the legacy
-    # system code page. Keep the BOM so Chinese workspace paths survive the
+    # system code page. Keep the BOM so non-ASCII workspace paths survive the
     # ZOS-API host unchanged.
     request_path.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8-sig")
     return request_path, segment_csv, metadata_json
@@ -244,7 +251,7 @@ def _convert_segments(
                 "message": (
                     f"file_number={file_number}; child_rays={len(child)}; "
                     f"transmission_rays={len(transmission)}; max_direction_mapping_residual={max(mapping_residuals, default=np.nan):.6g}; "
-                    f"zrd_segments={metadata_json}"
+                    f"zrd_segments={metadata_json.relative_to(ROOT).as_posix()}"
                 ),
             })
     return pd.DataFrame(output_rows, columns=RAW_COLUMNS)

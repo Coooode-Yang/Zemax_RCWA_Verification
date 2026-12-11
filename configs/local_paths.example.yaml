@@ -1,4 +1,4 @@
-zemax_install_dir: "E:/Program Files/Ansys Zemax OpticStudio 2024 R1.00"
-zemax_data_root: "C:/Users/GY/Documents/Zemax"
+zemax_install_dir: "C:/Program Files/Ansys Zemax OpticStudio 2024 R1.00"
+zemax_data_root: "~/Documents/Zemax"
 matlab_executable: "matlab"
 windows_powershell_executable: "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"

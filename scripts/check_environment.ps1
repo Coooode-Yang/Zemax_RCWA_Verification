@@ -1,5 +1,7 @@
 param(
     [string]$OutputPath = "",
+    [string]$ZemaxInstallDir = "",
+    [string]$ZemaxDataDir = "",
     [switch]$DesktopChild
 )
 
@@ -11,16 +13,32 @@ if ($PSVersionTable.PSEdition -ne "Desktop") {
         throw "Windows PowerShell 5.1 was not found at $desktopPowerShell"
     }
     $arguments = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $PSCommandPath, "-DesktopChild")
-    if ($OutputPath) {
-        $arguments += @("-OutputPath", $OutputPath)
-    }
+    if ($OutputPath) { $arguments += @("-OutputPath", $OutputPath) }
+    if ($ZemaxInstallDir) { $arguments += @("-ZemaxInstallDir", $ZemaxInstallDir) }
+    if ($ZemaxDataDir) { $arguments += @("-ZemaxDataDir", $ZemaxDataDir) }
     & $desktopPowerShell @arguments
     exit $LASTEXITCODE
 }
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$defaultInstall = "E:\Program Files\Ansys Zemax OpticStudio 2024 R1.00"
-$zemaxData = "C:\Users\GY\Documents\Zemax"
+$localPathsFile = Join-Path $projectRoot "configs\local_paths.yaml"
+if (Test-Path -LiteralPath $localPathsFile) {
+    foreach ($line in Get-Content -LiteralPath $localPathsFile) {
+        if (-not $ZemaxInstallDir -and $line -match '^\s*zemax_install_dir\s*:\s*["'']?([^"'']+?)["'']?\s*$') {
+            $ZemaxInstallDir = $Matches[1].Trim()
+        }
+        if (-not $ZemaxDataDir -and $line -match '^\s*zemax_data_root\s*:\s*["'']?([^"'']+?)["'']?\s*$') {
+            $ZemaxDataDir = $Matches[1].Trim()
+        }
+    }
+}
+
+$defaultInstall = if ($ZemaxInstallDir) { $ZemaxInstallDir } else { Join-Path $env:ProgramFiles "Ansys Zemax OpticStudio 2024 R1.00" }
+$zemaxData = if ($ZemaxDataDir) { $ZemaxDataDir } else { Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Zemax" }
+if ($zemaxData.StartsWith("~/") -or $zemaxData.StartsWith("~\")) {
+    $zemaxData = Join-Path $env:USERPROFILE $zemaxData.Substring(2)
+}
+
 $helper = Join-Path $zemaxData "ZOS-API\Libraries\ZOSAPI_NetHelper.dll"
 $primaryDll = Join-Path $zemaxData "DLL\Diffractive\srg_user_defined_RCWA.dll"
 $secondaryDll = Join-Path $zemaxData "DLL\Diffractive\srg_blaze_RCWA.dll"

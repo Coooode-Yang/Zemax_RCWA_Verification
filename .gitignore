@@ -19,20 +19,14 @@ configs/local_paths.yaml
 *.ZBF
 *.zbf
 
-# Runtime scratch/cache
+# Runtime scratch/cache/logs
 scratch/
 cache/
+logs/
 results/tmp/
-logs/*.tmp
 
 # Editors and OS
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
-
-# Preserve directory placeholders
-!results/**/.gitkeep
-!logs/.gitkeep
-!figures/.gitkeep
-!reports/.gitkeep

@@ -1,6 +1,6 @@
-% 功能：实现 `RCWA_Engine_Config` 对应的计算或数据处理步骤
-% 输入：参数：period_um、theta_B_deg、wavelengths_nm、theta_inc_deg、order、N_layers、target_harmonic、material_csv
-% 输出：返回变量：DE_target、 R_total、 passivity_error
+% Compute target-order diffraction efficiency, total reflectance, and passivity error via TE RCWA.
+% Inputs: period_um, theta_B_deg, wavelengths_nm, theta_inc_deg, order, N_layers, target_harmonic, material_csv
+% Outputs: DE_target, R_total, passivity_error
 function [DE_target, R_total, passivity_error] = RCWA_Engine_Config(period_um, theta_B_deg, wavelengths_nm, theta_inc_deg, order, N_layers, target_harmonic, material_csv)
 % Parameterized TE-polarized reflective RCWA solver with an opaque Al substrate.
 % Optical constants are read from the source-attributed Rakić 1998
@@ -125,9 +125,9 @@ end
 end
 
 
-% 功能：实现 `star_product_local` 对应的计算或数据处理步骤
-% 输入：参数：Sa、Sb、N
-% 输出：返回变量：S
+% Compute the Redheffer star product of two scattering matrices Sa and Sb of size N.
+% Inputs: Sa, Sb, N
+% Output: S
 function S = star_product_local(Sa,Sb,N)
 I = eye(N);
 inv_term1 = (I-Sa.S22*Sb.S11)\I;
@@ -139,9 +139,9 @@ S.S22 = Sb.S22+Sb.S21*Sa.S22*inv_term2*Sb.S12;
 end
 
 
-% 功能：实现 `get_Al_index_local` 对应的计算或数据处理步骤
-% 输入：参数：lambda_nm、material_csv
-% 输出：返回变量：n_Al
+% Interpolate complex refractive index n - i*k for aluminum at lambda_nm from material_csv.
+% Inputs: lambda_nm, material_csv
+% Output: n_Al
 function n_Al = get_Al_index_local(lambda_nm,material_csv)
 persistent cached_path wl_data n_data k_data
 if isempty(cached_path) || ~strcmp(cached_path,material_csv)
